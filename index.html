@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oferta exclusiva para quem acabou de comprar</title>
+<style>
+:root{--bar:#075e54;--bg:#ece5dd;--in:#fff;--out:#d9fdd3;--txt:#111b21;--sub:#667781;--btn:#128c7e;--btn2:#fff;--btn2t:#075e54;--line:#d1d7db}
+@media (prefers-color-scheme:dark){:root{--bar:#202c33;--bg:#0b141a;--in:#202c33;--out:#005c4b;--txt:#e9edef;--sub:#8696a0;--btn:#00a884;--btn2:#202c33;--btn2t:#e9edef;--line:#2a3942}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);max-width:560px;margin:0 auto;display:flex;flex-direction:column;font-size:15px}
+[hidden]{display:none!important}
+#start{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;padding:28px 22px}
+#start .ok{width:64px;height:64px;color:var(--btn)}
+#start h1{margin:0;font-size:24px;line-height:1.25}
+#start p{margin:0;color:var(--sub);line-height:1.5;max-width:320px}
+#start input,#start .btn{max-width:340px}
+#start input{text-align:center}
+input{font:inherit;padding:14px;border-radius:10px;border:1px solid var(--line);background:var(--in);color:var(--txt);width:100%}
+.btn{font:inherit;font-weight:600;min-height:48px;padding:12px 16px;border-radius:24px;border:1px solid var(--btn);background:var(--btn);color:#fff;cursor:pointer;width:100%}
+.btn[href]{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}.btn.alt{background:var(--btn2);color:var(--btn2t);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:6px;flex:none}
+.btn .ic{margin-right:8px}
+.row{display:flex;gap:8px;align-items:flex-start;margin:5px 0}.row .ic{margin:2px 0 0;color:#e8590c}
+.card li{display:flex;gap:8px}.card .ic{margin:2px 0 0;color:var(--btn)}
+.btn:focus-visible,input:focus-visible{outline:3px solid #53bdeb;outline-offset:2px}
+#app{flex:1;display:flex;flex-direction:column;min-height:0}
+header{background:var(--bar);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.av{width:44px;height:44px;border-radius:50%;background:#fff3;overflow:hidden;flex:none}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+header b{display:block;font-size:16px}
+header small{opacity:.8}
+#tbar{background:#fff3cd;color:#664d03;text-align:center;padding:7px;font-size:14px;font-weight:600}
+#tbar.off{background:#f8d7da;color:#58151c}
+#chat{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column}
+.m{max-width:86%;padding:8px 11px;border-radius:10px;margin:3px 0;box-shadow:0 1px 1px #0002;line-height:1.45;animation:pop .18s ease-out}
+.in{background:var(--in);align-self:flex-start;border-top-left-radius:2px}
+.out{background:var(--out);align-self:flex-end;border-top-right-radius:2px}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.m,.typing i{animation:none}}
+.typing i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--sub);animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-4px);opacity:.5}}
+.card h3{margin:0 0 8px;font-size:16px;line-height:1.3}
+.card ul{margin:0 0 10px;padding:0;list-style:none;display:grid;gap:6px}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}
+.price b{font-size:24px}.price s{color:var(--sub)}.price small{color:var(--sub)}
+#reply{display:grid;gap:8px;padding:10px 12px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+#reply:empty{display:none}
+</style>
+</head>
+<body>
+
+<section id="start">
+  <svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.8 12.4l2.9 2.9 5.5-6"/></svg>
+  <h1>Compra aprovada!</h1>
+  <p>Para liberar uma oferta exclusiva para você, digite seu primeiro nome.</p>
+  <input id="nome" type="text" placeholder="Seu primeiro nome" autocomplete="given-name" maxlength="30" aria-label="Seu primeiro nome">
+  <button class="btn" id="go">Continuar</button>
+</section>
+
+<section id="app" hidden>
+  <header><div class="av"><img src="data:image/webp;base64,UklGRjAQAABXRUJQVlA4ICQQAABwQQCdASqAAIAAPj0aikOiIaOTi270OAPEoAwkIm3d580i0DOtPP45+8iHqV/O/sAeMZ+mfuZ8wH8u/z/rI/4r9APcP/ivUF/wX/M6xX0AP4B54v7rfBb+237m+0P/+fYA1k/uE/wn5GehP4r9C/a/yM/dr3jv5npWP7v8bvcf+T/ar7h+UXr5/YvEf00eoR+Ofyf+8/kp/Xv289uXdlWA/1343fAX67/Lv7r+Uv+O9Mf+g9FfrN/lfcA/mX9F/xv5q+iB46NAD+a/1//Vf279y/979KH71/v/8d/mv+z/rvaz+V/3H/h/3H8ofsF/k/9G/z/9y/y3/X/z3//+sn2O/t97Of7Jf/ZJfjX6A5H//5tO6wfy1j7Tz3ON163XAArX8n/QUtY4E6GkpY3GnCu6xQcEZgXyNizNla5u8vJWJJiHiVWLTwlF6h7iTrLntPUU7/6XomwFepqgAJ/3R/Vj44fcgwLKIL8qGZkAgPWq0Mj4X/Ud6oc77OmS7DCkN3Qpp+KwrIHjwKD88u1tdahHuKHLro9yNWZh0/8ILt79TRXHwr1lI8QzrNe4iybgDAN5EVSGproAoGxbut2UcGjWtxHua3XcTTcKpnecM22btfwktG6AW0dDRQkOhve8/kShe2foDhx2upj6fMzqRyhJgGwQZWYgI2xDaGt7f7KVATzuMEHyxQBlb5/X9PpuVw6QwHwAAP7+YNuxdIqvl+DryGJbBAmZH0+Q627ryxxjSPMrrp18omHRzCoDytzSEYbKUem8FwUd8QgQXupElJcL1FxA+aqHxFN5RTZaPGpSemIrX1CnLJvAFk+0nNmkAWEPxQJKKGSfHZaexLf2SNvBwcG+W5ozLPMr6WJiM3ENf5iRlx9wv1dCWk6aCzYoy5ulX44RU+BGNyOTkQjJHnPq+FFsqomW6qLSbQAqLlA8vpKK08KpCpUzyQCpuYApqPvdJ4WEyRV25GAvJnDc0IXQWdUHADm/tJ8/7uoDEnBMYXTcElLdNtVPleX+nBGP5ou1BONGDMjOZqIf/ftyjMVn1Y867I+eaIgRFe8EFit4kBLGmA5lkgGay+DFn1ax3Qj63tmpt23HYxk+jEwh/zYxzE7CqtRnNRST0IenStv5qgzMilPf1tcVcKFr0v/xkeGmznDylPmGXL6eVzQoWrz57h0B2AfavKa42V0GP9j9Iis7ZmGBlpiMfyExjfWNDn2IOXr1WLGtWpjGoXKoL1LlsI8kWMWYL9/nyXzmME5fmMk4Y+tYA8cxhTH6M2bjvb57wwLwT7wC5PfKH1VwQu4eGUE/8+M1DMRY6Nav0FLH6Zm6NIAF+XtaRkJGeEwSAyAUAzLZaJSWFu4f4oAkWuhzBx72Yz1OH2Ca5Z5vpbEtHi6UAZNVlIf2ghvmKPHeGgYkn7/FbsYjFXllRf/Xoq4U7mJDbSK/OgTKx3v5Z4Edzal+VLmL7ZqdaP5HSHHKbIOdHhIUij3HU97a5xGGgSS9oltbaO+NztbhKHH0BhgDQzyi6mlD2gp9mF5dLFtcyJxfWu+gglRMqVz+yuqCKYjJGYnRayMwOfp0hggQRYH27jhAn+5T25NmHDghA/7xnTX3id9K7+D0QI6KhH3KHIyS6DwbGU20LaTphP/upJ4qAgT+R6qukJA9T9gUxwumKPflRAfbJcKp7PLsrDKjP3TKJ6CAi4Gblwq/54303Zbqt8muDDK8qDJBCyiNY6l4PFYHhlq4Yxc+GjnLXiQnhKXH1YoDZhAPRB6XRi3wgHOjcwDUeGbnt2JlJRWfaNpURH7ODsyEA6m3cnfeCKRdezfir4T/jg9e8qgZN017w/44AgAXXUKA+G9bbr8GwzP1j7pnouroYc84ZDlfZ5IxE3JvoQEjc3y1FB2g0laWJj2+Lm6eXlvUUausGsI3bC0JfvGQPLtEedNs8Br/DHv4Hma/A/Yb0c8akUTnD3VY6/5Dmf0GOjUzGNUyoFYmds/p1Ed1oGMtp+uyTdkx1H9SzACjdc3w6ir8R4M82rIqfHvE4BdwJFyeYUt9/Zuu8uKspwrI1EmRPI3bRrhgCVABrvZxpfh4+ifpkQORkMqt2yyXgcyl2cPMBcm6hIaW+gp8EGD3ZZDd+6l5IXjk3YRhcLgQrutgR7Oy72C/qKE2aZ6N4NlBm1vWkWVIAsHY9dhW+KwQZ/hjduw+68v3XBUXdfeHLmpmcbBuZ3OU9SluKZ8izuHmXGhDpzlpG9jlRGX3RU5N2eDxdgGv4ICvu5Wh3KAMXCN/81OBJoKdRXhmX8JVUxhAWr2tllmb7i4bzX1jfHcbkyQ4LOwWtv70EtB+BBcGJHFMXi43tHacZobfxadEqfqG2snRsEf/wNNucd/TtBp79wzxcFtMv/Pv2uQ27pXFa/qtLZE42FtJFnmnAGtsyvEcFdDvTONI+tSsTZNxv2OEiTx/4KYA/Y1INuFWAvfR/im1xT387Css/XUvgNPJ+DZr1nvdT+ocxbKUTxsIJOBEVuc4Jr/OjrpPZnpXALjyCSDykNcwjbjvJWGpcnhvmGrVGeH5WyYsxIO9wSmKV7W6GRCCILM33vHNQfZ6Z4ItUPLYuP3IdS5300jUjGOGImlas0awQeaojUZf5a1Xie0+7vLoVcVKiDy6so7STzOATXjDABh1ta7/NQgA/9Mywx78qlJAfMCOS1JDBSHjfl9v/7qNkOvdYqCt3YP5amsyVx1/kqZbFcOSX4G1EEjPx3yw2PVyn7TXMGn5LVK6oIvXbldmCYss7PbE6F+/JfhaeerPAWbVDQ+/uM4D9KR6qfwJvCMs6jfwU2MlJ+1kNl/rQAK6z+RKjscAxERjwcPx5SnRqw88KvWYx626zzqRlDoHd4vOnZc4gvFaZf9roewlSB4GuNK0dUBUCMLYSftTCIWYuv+7mvWWZnSG4CnsmlY/EA3kTWNgcIAjxykJuUpTP/IXZGgQA2TmgRFW0nj/nF/lpE+HSfOnXUzorTOHHK5joyHfkeYBoRym6/RynSJ+ob/MWliPX0tAewxkXzwE5FkGpIMqUNwxMlFOYsKso0dX1loA7ap3lI5es7uEEZvEdd0/fqvpqTOozW0yJqbuQFTPqPNGPtI9Dpt9EaXBRyiC+QnB+2y3Ik0f/8uLSK8pmir9rzG7/OQag6Rg2H7PBTMYYzzX762r530U2FDXUR7pegDexp+G6CXIxl6EShKmvoOTwGmX2EE2VY71KJhw5gvX7+ar3ZkPq98aYDFbfBriHhSOky8GC1eP0HIBWHzPlqDOWM7OSN0xD+PiQqYY3UOXDAq4oG+Ye5htn8CVD/9UvN7yLnicXfOj4uRmiHUyjDqtcDf0tbh70nMk/cXpWlfdg9K60WYfVINKpNqUkvLSOeSJev9Zshxz7fsDSBgI0e6Rw1byL3mh1py1ZkWtfqKmnNU9dYFfjpTwcXOo3hwfMNL/Asn2iHu3O5fXzmj++nvzCe/pUY/q7fvunprubnEm8V7gCW6LNnoyDO9KRmh26a+m1aa4J4i4N2engtEK5RJKodpK570Zp/3GjD4ku9WcoZKYWJviHwfo6Wi6C+Fd6dg8G+J2jTNVIJCQPh0B0xkW/YMaIJQw13qibXhgCbHwqxQR8fyAsn8VG/br75Cih+WZ/twHpIDQa+OEONIKQQpgcZ7it3GRrv/V2y7dpadPDyJSybmvvNrpX1kgcBT7Ez8JO8iHlDKhoXAI/Dd+x/3jWmsorQuTCGwh2AaXFs/RflTrAYiiFy0voOm8NeW7Czbb+KGQdqUosJXa8MwOU3h5eeEo7eVAP4l2HK5DmawILlbX23yzcwBOLsq3GJj3eYYKq7t2VAR6XoGd8kUSOLH+hRyN7X6sD167cI1nDmtp8wv8SE1U6z46ScoGfQa+iIb7MvZjq2p1b3n0C+DW//H2wl/C90nyUWjBwMRrNLJv5ZVmjISrlAOZkZQZCw+qOkTRkjhBRA94F/dKGS11Dw7PhrVbVkKdjdpUUaYuSXJoxuLEPNxHKMv5DqQ5Cjqcbt4cdnFAurabr4wvn6/ZGH7XXUX+VwYgpbjCYZDnDmQI2pgrFf9Hn0A0vXWg/F7GMGQL7agMmopbfv753r3QqwPC2g12mLjQQ10/9RzBH5QP1r6XAmNR+MSy+PYml+ojh6015NSoipyVZbjHs0W/wwlYadkht/aAizOiYrncFT4vqDnzGgBdqThlpiW1jARG/GKdRj5fjGLpKoQP7ZYOypnWPk/7DMyl0YeoGjC79+C5h2ngzQoJ5/dw7kubn61Txatv+6XQQySsMbN5mx8g0dDI11QIhun2wzbn4MYErk+Q2QxVwjKW9+CBybSTs4vb34C3EhAwn8qd0GrqzJ7OM/6U+oUPY9JYoJBSY72P5dk3xY10iDxx9raXeF7YPOou7+qVdJpykUvtGG73QQN5pa7OYdseF5fG8LvoG6zM3YrtEQ4A01tWJbunThEyaWHuZ4KriVGF8yVHvxX1SfjRiksOpe8VvwhiQ/r1ogdtSXTpHDUNWnUid0ihCf6dNiWlL1S2x4xXbv/HsXtnWayWyjG2FhuGeKy3KPjKuY/Q3Pozx+ZRCbFDv0dWhEeN7IfEnh22NuvxDXTrXLviMKZvxtmPLJ4ebBbfgiQCU/Ah+qh4Yr3IqGfSV+st5IanaYhPxqmdxKeH4r5KlTMBU9Sv3KrYHvlk3ROzb3iqeDENnIDfzVDUiLkWGuXI7YBGNpJE13xPE+d2i7UjzAndpa3xgIhFw3zO/oXGGFaIuGh7c7dGNeONioplox7KxTIT5IrBYLCJn+qlZaG6jJhKIl+dVZriclWrs7ovhR1j4QNTm/QHPdKG8j5kRjUurK5Q1PvxkPYsmOOY64oYNDA0wvQggCFbDgKItxFhlepE7AJ6ehMLIawOh/+pX4hIFZHMHWGdePLXU0Ys51NkbhxtHebVDkvsRTTcp4Ikf01F7Lm42ytRWvIgUOWWLp326HaqVHvBUyR7VtsDMXw8Cz/xaL8NwAt6AH8JLPcYE5wsFUuIh+qwWuJr36PRwmsnO+NNhVOSPfDSJmhIoZr+W9HxKm6nWX+mPK+3bsGjZmjqh+OuhewXC8kV/tb+x3NJ1H7qwFWZDqJ+TA323sxSfnpE7MybNfb1wDiM21QJ4MczOFBowDX1rqEpbSadRuh0HCJ0u8bqargmXthNVbIlNfNPQKcwCWL2AA+kU/Rm+c/IcuQ1kkDm/hXlVa7auc2mUdemDtXaWZ/JZtgBS1oM/Ze0vigzmD9nPBEB5i/vpy1LEZvuAuFCrRL4Nf3QFhOcVfvcdd3g0L0RT/2ElIDjJp8E9WSU54hgaSiSw7aB1zpSoqq8f8ILWGhczqk1m/nupBxe2Tc6qqi9glbog+R8ndwafb92/Z4fVRp+nwKRQdM3CpDnkSwf90nBKGLSl8OwWR1CyEy81atzmJlZXXwZxpyuRBB4q5nKxs76rV9Y3Eb0gT3PToqXWsiPvUG1/4iOz/v12TBi+UFMQZUzlxUW8ZQIyIMSCAAA" alt="Projetos Áreas Gourmet"></div><div><b>Equipe Áreas Gourmet</b><small>online</small></div></header>
+  <div id="tbar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="tlabel">Oferta liberada por</span> <span id="time">10:00</span></div>
+  <div id="chat" aria-live="polite"></div>
+  <div id="reply"></div>
+</section>
+
+<script>
+/* ===== CONFIGURAÇÃO: troque os links de checkout e os preços aqui ===== */
+const CFG = {
+  minutos: 10,
+  leitura: 30, /* pausa por caractere (ms) para o lead ler cada mensagem: maior = mais lento */
+  ritmo: 1.1, /* velocidade das mensagens: maior = mais lento (1 = rápido) */
+  upsell: { preco: "27,90", antigo: null /* ex.: "57,90" — só use se esse preço já foi praticado */, checkout: "https://pay.cakto.com.br/nke3afa_1445152" },
+  down:   { preco: "14,90", checkout: "https://pay.cakto.com.br/fefzhta_1445152" }
+};
+/* ====================================================================== */
+const $ = s => document.querySelector(s);
+const chat = $("#chat"), bar = $("#reply");
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const P = {
+  warn:'<path d="M12 4l9 15.5H3z"/><path d="M12 10v4.2M12 17h.01"/>',
+  doc:'<path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5v4h4M9.5 12h5M9.5 15.5h5"/>',
+  chat:'<path d="M4 5.5h16v10.5H10.5L6 19.5V16H4z"/>',
+  bolt:'<path d="M13 3L5.5 13.5H12L11 21l7.5-10.5H12z"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+};
+const ic = k => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]}</svg>`;
+const row = (k, t) => `<div class="row">${ic(k)}<span>${t}</span></div>`;
+let expired = false, pending = 0;
+
+function add(cls, html){
+  const d = document.createElement("div");
+  d.className = "m " + cls; d.innerHTML = html;
+  chat.appendChild(d); chat.scrollTop = chat.scrollHeight; return d;
+}
+async function bot(html, ms = 900){
+  const t = add("in typing", "<i></i><i></i><i></i>"); /* indicador visível durante todo o intervalo */
+  await wait(pending + ms * CFG.ritmo); /* pausa de leitura da mensagem anterior + tempo de digitação */
+  t.remove(); const m = add("in", html);
+  pending = Math.min(8000, Math.max(300, html.replace(/<[^>]*>/g, "").length * CFG.leitura));
+  return m;
+}
+function ask(opts){
+  pending = 0; /* os botões aparecem logo após a última mensagem */
+  return new Promise(res => {
+    bar.innerHTML = "";
+    opts.forEach(o => {
+      const b = document.createElement(o.url ? "a" : "button");
+      if(o.url){ b.href = o.url; b.target = "_blank"; b.rel = "noopener noreferrer"; }
+      b.className = "btn" + (o.alt ? " alt" : "") + (o.accept ? " accept" : "");
+      b.innerHTML = (o.icon ? ic(o.icon) : "") + esc(o.t); b.disabled = !!(o.accept && expired);
+      b.onclick = (e) => { if(o.accept && expired){ e.preventDefault(); return; } if(o.url) return; bar.innerHTML = ""; add("out", esc(o.t)); res(o); };
+      bar.appendChild(b);
+    });
+  });
+}
+function go(url){ if(url && url !== "#") location.href = url; else console.warn("Configure o link do checkout em CFG."); }
+
+function startTimer(){
+  let s = CFG.minutos * 60;
+  const el = $("#time");
+  const iv = setInterval(tick, 1000); tick();
+  function tick(){
+    el.textContent = String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0");
+    if(s-- <= 0){
+      clearInterval(iv); expired = true;
+      $("#tbar").classList.add("off"); $("#tlabel").textContent = "Oferta encerrada";
+      el.textContent = ""; document.querySelectorAll(".accept").forEach(b => b.disabled = true);
+    }
+  }
+}
+
+async function run(nome){
+  const n = esc(nome), u = CFG.upsell, d = CFG.down;
+  startTimer();
+  await bot(`Oi, <b>${n}</b>! Sua compra dos <b>100 Projetos de Áreas Gourmet</b> foi aprovada!`);
+  await bot(`Além da sua compra, separei <b>uma oportunidade rápida</b> só para quem acabou de comprar.`);
+  await ask([{t:"Quero conhecer"}]);
+  await bot(`Primeiro, <b>parabéns, ${n}</b>. Só de ter comprado os 100 Projetos, você já está <b>no caminho certo</b>. Muita gente sonha com a área gourmet por anos e nunca chega a planejar.`, 1700);
+  await bot(`Mas preciso ser sincero com você: ter o projeto é <b>um passo</b>. Tirar do papel é <b>outro jogo</b>.`, 1400);
+  await bot(`Sabe por que tanta obra não flui? Porque quem constrói pela primeira vez <b>não sabe o que não sabe</b>. Veja o que costuma acontecer:`, 1700);
+  await bot([
+    "Não sabe a ordem certa das etapas, e a obra para esperando algo que deveria ter sido feito antes",
+    "Não sabe o que perguntar ao pedreiro e aos fornecedores, e acaba aceitando o que vier",
+    "Não tem contrato nem recibo, e qualquer combinado vira discussão",
+    "Não tem cronograma, e perde o controle de prazo e de gasto"
+  ].map(t => row("warn", t)).join(""), 1800);
+  await bot(`<b>${n}</b>, você já se sentiu travado, com tudo decidido e sem ver a obra andar?`, 1300);
+  const r = await ask([{t:"Sim, já me senti travado", s:1}, {t:"Ainda não, quero me prevenir"}]);
+  await bot(r.s
+    ? `Isso é mais comum do que parece. E não é falta de capacidade: é falta de um <b>roteiro de execução</b>. Sem ele, cada decisão vira dúvida e o progresso some.`
+    : `Boa decisão. Quem se prepara antes <b>sai na frente</b>, porque resolve o problema antes de ele custar dinheiro.`, 1700);
+  await bot(`E tem um detalhe que pesa no bolso: cada etapa fora de ordem ou combinada sem registro custa duas vezes, quando acontece e quando precisa ser refeita.`, 1700);
+  await bot(`Foi por isso que criei o <b>Kit Acelerador</b>. Ele é a ponte entre o projeto que você já tem e a sua área gourmet pronta. Quem já está no caminho certo precisa conhecer essa peça.`, 1800);
+  await bot(`<div class="card"><h3>Kit Acelerador: 30 Modelos, Roteiros e Guias para Tirar sua Área Gourmet do Papel</h3>
+    <p style="margin:0 0 8px">Contrate com segurança, negocie com firmeza e controle cada etapa da sua obra.</p>
+    <ul><li>${ic("doc")}<span><b>10 modelos de documentos</b>: contrato, ordem de serviço, recibo, termo de entrega e cronograma</span></li>
+    <li>${ic("chat")}<span><b>10 roteiros prontos</b>: o que perguntar ao pedreiro, como negociar e como conferir a entrega</span></li>
+    <li>${ic("bolt")}<span><b>10 guias rápidos</b>: ordem das etapas, erros que encarecem a obra e como economizar</span></li></ul>
+    <div class="price">${u.antigo ? `<s>R$ ${esc(u.antigo)}</s>` : ""}<b>R$ ${esc(u.preco)}</b><small>pagamento único</small></div></div>`, 1200);
+  await bot(`Agora, o que importa: <b>onde o kit faz você economizar</b>`, 1200);
+  await bot([
+    "<b>Orçamento:</b> com o roteiro, você compara propostas pelo mesmo critério e não paga pelo que não entendeu",
+    "<b>Retrabalho:</b> seguindo a ordem das etapas, você evita refazer o que já foi feito",
+    "<b>Material:</b> conferindo a entrega, você evita pagar por item faltando ou errado",
+    "<b>Prazo e conflitos:</b> com cronograma, contrato e termo de entrega, você evita obra parada e discussão"
+  ].map(t => row("check", t)).join(""), 1800);
+  await bot(`Só para você enxergar a conta: numa obra de <b>R$ 20.000</b>, se erros e retrabalho consumirem 10%, são <b>R$ 2.000</b>. O kit custa <b>R$ ${esc(u.preco)}</b>.`, 1700);
+  await bot(`É um exemplo ilustrativo e o valor real depende da sua obra, mas a lógica é essa: evitar um único erro pode pagar o kit várias vezes.`, 1500);
+  await bot(`Importante: é material de apoio e orientação, e não substitui um profissional da obra.`, 900);
+  await bot(`Sem o kit, você entra na obra <b>no escuro</b>: sem roteiro, sem contrato e sem controle. Com ele, você começa com <b>tudo na mão</b>.`, 1100);
+  const a = await ask([
+    {t:`Quero acelerar meus resultados por R$ ${u.preco}`, accept:true, url:u.checkout, icon:"check"},
+    {t:"Não, quero apenas meu material", alt:true}
+  ]);
+  if(a.accept){ go(u.checkout); return; }
+
+  $("#tbar").hidden = true;
+  await bot(`Entendi, <b>${n}</b>! Se o preço foi o motivo da sua decisão, tenho uma condição especial para você.`);
+  await bot(`Você pode adquirir o mesmo <b>Kit Acelerador completo</b>, com todos os <b>30 modelos, roteiros e guias</b>, sem perder nenhum conteúdo. De <s>R$ ${esc(u.preco)}</s> por apenas <b>R$ ${esc(d.preco)}</b>, em pagamento único. A compra é opcional e não interfere no acesso ao seu pedido original.`, 1400);
+  const b = await ask([
+    {t:`Quero o Kit Completo por R$ ${d.preco}`, accept:false, down:true, url:d.checkout, icon:"check"},
+    {t:"Não, obrigado", alt:true}
+  ]);
+  if(b.down){ go(d.checkout); return; }
+  await bot(`Tudo certo, <b>${n}</b>! Seu acesso aos <b>100 Projetos de Áreas Gourmet</b> chega no e-mail da compra. Bom projeto!`);
+}
+
+function begin(){
+  const nome = $("#nome").value.trim().split(/\s+/)[0];
+  if(!nome){ $("#nome").focus(); return; }
+  $("#start").hidden = true; $("#app").hidden = false; run(nome);
+}
+$("#go").onclick = begin;
+$("#nome").addEventListener("keydown", e => { if(e.key === "Enter") begin(); });
+</script>
+</body>
+</html>
